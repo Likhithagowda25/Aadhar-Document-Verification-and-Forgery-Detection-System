@@ -1,15 +1,3 @@
-"""
-STRICT Image-Based Aadhaar Verification System
-===============================================
-Compares uploaded Aadhaar card images with reference database using:
-1. SSIM (Structural Similarity) - STRICT: ≥ 0.92
-2. ORB Feature Matching - STRICT: ≥ 120 matches
-3. HSV Histogram Correlation - STRICT: ≥ 0.90
-
-ALL THREE metrics must pass for MATCH_FOUND, otherwise FORGED.
-Returns match status: MATCH_FOUND or FORGED (NO leniency)
-"""
-
 import cv2
 import numpy as np
 import os
@@ -17,11 +5,6 @@ from skimage.metrics import structural_similarity as ssim
 from typing import Dict, Tuple, Optional, List
 import warnings
 warnings.filterwarnings('ignore')
-
-
-# ====================================================================================
-# STRICT CONFIGURATION - NO LENIENCY
-# ====================================================================================
 
 # ULTRA-STRICT Thresholds - PIXEL-PERFECT MATCH REQUIRED
 THRESHOLDS = {

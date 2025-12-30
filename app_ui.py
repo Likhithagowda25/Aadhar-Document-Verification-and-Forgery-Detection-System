@@ -1,15 +1,3 @@
-"""
-Simple Flask UI for Unified Aadhaar Fraud Detection System
-===========================================================
-Provides a clean web interface for document analysis without modifying existing code.
-
-Usage:
-    python app_ui.py
-    
-Access at:
-    http://localhost:5000/
-"""
-
 import os
 import sys
 from flask import Flask, render_template, request, redirect, url_for, flash

@@ -1,7 +1,3 @@
-"""
-Aadhar Card Detection - Image Prediction Script
-Loads a trained model and predicts whether an image contains an Aadhar card
-"""
 import os
 import sys
 import cv2

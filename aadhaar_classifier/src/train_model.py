@@ -214,5 +214,3 @@ print(f"  Final Val Accuracy: {history_phase2.history['val_accuracy'][-1]:.4f}")
 print(f"\nModel Location: {config.MODEL_SAVE_PATH}")
 print("\n✓ You can now run 'python predict_image.py' to test your model!")
 print("=" * 60)
-
-

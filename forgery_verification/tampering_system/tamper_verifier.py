@@ -129,6 +129,8 @@ def verify_tampering(image_path: str, verbose: bool = True) -> Dict:
             "image_path": image_path,
             "final_status": "ERROR"
         }
+
+    
     
     # Step 0: Analyze Image Quality and Get Adaptive Thresholds
     if verbose:

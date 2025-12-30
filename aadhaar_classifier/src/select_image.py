@@ -1,15 +1,5 @@
-"""
-Select an image using a file dialog and return the selected path.
-
-Provides function `select_image()` which returns the selected image path as a string.
-When run as CLI it prints the path to stdout.
-
-If the Tk dialog cannot be opened (headless), falls back to a reasonable default
-`sample_input.png` located in the SecondHalf workspace.
-"""
 import os
 import sys
-
 
 def select_image() -> str:
     try:

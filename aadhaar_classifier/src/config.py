@@ -1,7 +1,3 @@
-"""
-Configuration file for Aadhar Card Detection System
-Centralized settings for paths, model parameters, and training configuration
-"""
 import os
 
 # Base directory - project root

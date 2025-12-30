@@ -1,16 +1,3 @@
-"""
-Unified Aadhaar Document Analysis Pipeline
-===========================================
-This script integrates two systems:
-1. Part 1: Aadhaar Classification (checks if document is an Aadhaar card)
-2. Part 2: Tampering Detection (analyzes Aadhaar cards for tampering)
-
-Usage:
-    python analyze_document.py path/to/image.jpg
-
-Output:
-    JSON result with classification and tampering status
-"""
 
 import os
 import sys
@@ -47,13 +34,13 @@ def load_model_once():
                 
                 _model_path = os.path.join(
                     os.path.dirname(__file__), 
-                    "part1", "model", "aadhar_model.keras"
+                    "aadhaar_classifier", "model", "aadhar_model.keras"
                 )
                 
                 if not os.path.exists(_model_path):
                     raise FileNotFoundError(
                         f"Model not found at {_model_path}. "
-                        "Please train the model first by running: python part1/src/train_model.py"
+                        "Please train the model first by running: python aadhaar_classifier/src/train_model.py"
                     )
                 
                 try:
@@ -69,7 +56,7 @@ def load_model_once():
 
 
 # ====================================================================================
-# STEP 1: AADHAAR CLASSIFICATION (from part1)
+# STEP 1: AADHAAR CLASSIFICATION (from aadhaar_classifier)
 # ====================================================================================
 
 class AadhaarClassifier:
@@ -155,9 +142,9 @@ def verify_aadhaar_image(image_path):
     """
     try:
         # Import image matcher
-        part2_path = os.path.join(os.path.dirname(__file__), "part2")
-        if part2_path not in sys.path:
-            sys.path.insert(0, part2_path)
+        forgery_verification_path = os.path.join(os.path.dirname(__file__), "forgery_verification")
+        if forgery_verification_path not in sys.path:
+            sys.path.insert(0, forgery_verification_path)
         
         from image_matcher import match_with_reference
         
@@ -405,10 +392,6 @@ def main():
     else:
         sys.exit(0)
 
-
-# ====================================================================================
-# ENTRY POINT
-# ====================================================================================
 
 if __name__ == "__main__":
     main()

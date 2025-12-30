@@ -1,6 +1,6 @@
 """
 Visual Tampering Detection Module (Quality-Aware)
-==================================================
+
 Uses rule-based forensic analysis with adaptive thresholds based on image quality.
 NO TRAINING REQUIRED - uses only classical image processing techniques.
 

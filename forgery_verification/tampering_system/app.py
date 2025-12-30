@@ -1,6 +1,6 @@
 """
 Web Application for Aadhaar Tampering Detection
-================================================
+
 A Flask-based web interface for uploading and verifying Aadhaar cards.
 """
 
